@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "title": "原型交互标注",
+  "mermaid": {},
+  "runtime": {
+    "initialMode": "preview"
+  },
+  "annotations": [
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "数据集列表",
+      "type": "interaction",
+      "page": "#/data/datasets",
+      "target": {
+        "selector": ".ant-table"
+      },
+      "sourceRefs": [
+        "R03"
+      ],
+      "key": "prd2:data-datasets:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n数据集列表\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 数据集列表 | 点击图文预览，分页核对已发布的输入、参考与评分要求。 |\n\n来源：PRD2 · R03 · R03"
+    },
+    {
+      "page": "#/data/datasets",
+      "moduleName": "图文样本预览",
+      "type": "interaction",
+      "target": {
+        "selector": ".vision-sheet"
+      },
+      "sourceRefs": [
+        "R03"
+      ],
+      "order": 2,
+      "id": "2",
+      "key": "prd2:data-datasets:2",
+      "scope": "prd2",
+      "markdown": "### 交互说明\n\n打开图文预览后，分页核对图片与题目配对，以及该样本的参考和评分要求。关闭预览返回原列表。\n\n来源：PRD2 · R03"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "视觉理解数据注册",
+      "type": "interaction",
+      "page": "#/data/datasets/create",
+      "target": {
+        "selector": "#vision-input"
+      },
+      "sourceRefs": [
+        "R01",
+        "R02",
+        "R04"
+      ],
+      "key": "prd2:data-datasets-create:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n视觉理解数据注册\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 视觉理解数据注册 | 选择视觉理解，导入 JSONL 和图片。按文件和行修正错误后重新校验；评测集需要参考，推理集允许只有输入。发布后在相应用途的选择器中查找。 |\n\n来源：PRD2 · R01、R02、R04 · R01 R02 R04"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "批量结果",
+      "type": "interaction",
+      "page": "#/inference/batch",
+      "target": {
+        "selector": ".ant-table"
+      },
+      "sourceRefs": [
+        "R06",
+        "R10"
+      ],
+      "key": "prd2:inference-batch:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n批量结果\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 批量结果 | 超时、限流等可恢复错误按任务配置自动重试，已成功的样本不再请求。可分别下载完整推理结果集和 Badcase 集。 |\n\n来源：PRD2 · R06、R10 · R06 R10"
+    },
+    {
+      "page": "#/inference/batch",
+      "moduleName": "失败自动重试",
+      "type": "interaction",
+      "target": {
+        "selector": ".vision-sheet"
+      },
+      "sourceRefs": [
+        "R09",
+        "R10"
+      ],
+      "order": 2,
+      "id": "2",
+      "key": "prd2:inference-batch:2",
+      "scope": "prd2",
+      "markdown": "### 交互说明\n\n沿用文本批量推理的自动重试规则，默认最多重试 3 次，填 0 关闭。首次请求不计入重试次数。在运行日志中查看请求和重试情况。\n\n来源：PRD2 · R09、R10"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "批量提交",
+      "type": "interaction",
+      "page": "#/inference/batch/create",
+      "target": {
+        "selector": "form"
+      },
+      "sourceRefs": [
+        "R09"
+      ],
+      "key": "prd2:inference-batch-create:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n批量提交\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 批量提交 | 选择已发布推理集和外部服务，设置并发。保存为草稿，或提交后由平台按样本排队，逐条调用模型 API。 |\n\n来源：PRD2 · R09 · R09"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "在线推理",
+      "type": "interaction",
+      "page": "#/inference/verify",
+      "target": {
+        "selector": "#vision-chat"
+      },
+      "sourceRefs": [
+        "R08"
+      ],
+      "key": "prd2:inference-verify:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n在线推理\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 在线推理 | 选图文模型，添加图片并预览，输入问题并发送。追问沿用会话上下文。在对比模式对每个模型分别检查图片能力。 |\n\n来源：PRD2 · R08 · R08"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "外部模型接入",
+      "type": "interaction",
+      "page": "#/model/apikeys",
+      "target": {
+        "selector": "main"
+      },
+      "sourceRefs": [
+        "R11"
+      ],
+      "key": "prd2:model-apikeys:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n外部模型接入\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 外部模型接入 | 按服务与模型标记模态，凭据沿用已有管理方式。视觉能力需要用单图、多图与异常响应分别验证。 |\n\n来源：PRD2 · R11 · R11"
+    },
+    {
+      "moduleName": "核对模型能力",
+      "target": {
+        "selector": "dialog.vision-sheet[open]"
+      },
+      "sourceRefs": [
+        "R11"
+      ],
+      "page": "#/model/apikeys",
+      "type": "interaction",
+      "id": "2",
+      "order": 2,
+      "key": "prd2:model-apikeys:2",
+      "scope": "prd2",
+      "markdown": "### 交互说明\n\n查看当前接入服务的模态与调用限制，再决定是否用于图文推理。\n\n来源：R11 · 交互标注"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "评测任务",
+      "type": "interaction",
+      "page": "#/model/testing",
+      "target": {
+        "selector": ".ant-table"
+      },
+      "sourceRefs": [
+        "R07",
+        "R12"
+      ],
+      "key": "prd2:model-testing:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n评测任务\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 评测任务 | 打开报告或样本明细。任务对比沿用现有入口，将两次任务的模型与输入、评分条件逐项核对。 |\n\n来源：PRD2 · R07、R12 · R07 R12"
+    },
+    {
+      "page": "#/model/testing",
+      "moduleName": "评测样本明细",
+      "type": "interaction",
+      "target": {
+        "selector": ".vision-sheet"
+      },
+      "sourceRefs": [
+        "R06",
+        "R07"
+      ],
+      "order": 2,
+      "id": "2",
+      "key": "prd2:model-testing:2",
+      "scope": "prd2",
+      "markdown": "### 交互说明\n\n展开题目查看图片、参考答案和评分依据。调用失败与实际得分 0 分分别展示。\n\n来源：PRD2 · R06、R07"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "同题对比",
+      "type": "interaction",
+      "page": "#/model/testing/compare/result",
+      "target": {
+        "selector": "main"
+      },
+      "sourceRefs": [
+        "R07",
+        "R12"
+      ],
+      "key": "prd2:model-testing-compare-result:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n同题对比\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 同题对比 | 选择候选模型，按相对基线的提升、退化、持平或缺测筛选。展开题目核对原图、参考答案和评分依据。评分条件不同时提示核对各任务报告。 |\n\n来源：PRD2 · R07、R12 · R07 R12"
+    },
+    {
+      "page": "#/model/testing/compare/result",
+      "moduleName": "候选与基线",
+      "type": "interaction",
+      "target": {
+        "selector": "#vision-comparison"
+      },
+      "sourceRefs": [
+        "R07",
+        "R12"
+      ],
+      "order": 2,
+      "id": "2",
+      "key": "prd2:model-testing-compare-result:2",
+      "scope": "prd2",
+      "markdown": "### 交互说明\n\n选择候选后按提升、退化、持平或缺测查看；评分条件有差异时回到原报告核对。\n\n来源：PRD2 · R07、R12"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "新建评测",
+      "type": "interaction",
+      "page": "#/model/testing/create",
+      "target": {
+        "selector": "form"
+      },
+      "sourceRefs": [
+        "R03",
+        "R05",
+        "R12"
+      ],
+      "key": "prd2:model-testing-create:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n新建评测\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 新建评测 | 通用评测使用已验证公开基准；自定义评测选择已发布的图文题及评分方式。每次任务绑定一个模型。 |\n\n来源：PRD2 · R03、R05、R12 · R03 R05 R12"
+    },
+    {
+      "id": "1",
+      "order": 1,
+      "moduleName": "逐题下钻",
+      "type": "interaction",
+      "page": "#/model/testing/report",
+      "target": {
+        "selector": ".vision-report"
+      },
+      "sourceRefs": [
+        "R06",
+        "R07"
+      ],
+      "key": "prd2:model-testing-report:1",
+      "scope": "prd2",
+      "markdown": "### 页面内容\n\n逐题下钻\n\n### 交互说明\n\n| 用户操作 | 页面反馈与约束 |\n| --- | --- |\n| 逐题下钻 | 区分低分与调用失败。按题查看输入图片、模型回答、参考答案和评分依据，展开可查单次响应状态。 |\n\n来源：PRD2 · R06、R07 · R06 R07"
+    }
+  ],
+  "coverage": {
+    "total": 12,
+    "mapped": 12,
+    "unmapped": 0
+  }
+}

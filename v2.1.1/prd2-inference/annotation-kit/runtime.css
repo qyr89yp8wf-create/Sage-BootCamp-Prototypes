@@ -1,0 +1,368 @@
+.vpa-root {
+  position: fixed;
+  inset: 0;
+  z-index: var(--vpa-z-base, 9997);
+  pointer-events: none;
+}
+
+.vpa-badge,
+.vpa-badge-static {
+  display: inline-block;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 2px;
+  background: rgb(250, 173, 20);
+  color: #fff;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  vertical-align: top;
+}
+
+.vpa-badge {
+  position: fixed;
+  z-index: calc(var(--vpa-z-base, 9997) + 1);
+  pointer-events: auto;
+}
+
+.vpa-toolbar {
+  position: fixed;
+  z-index: calc(var(--vpa-z-base, 9997) + 2);
+  display: flex;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #d8e0ea;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgb(15 23 42 / 16%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.vpa-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #475569;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.vpa-toolbar button.active {
+  background: #172033;
+  color: #fff;
+}
+
+.vpa-drag {
+  width: 24px;
+  min-width: 24px !important;
+  padding: 0 !important;
+  cursor: grab !important;
+}
+
+.vpa-popup {
+  position: fixed;
+  z-index: calc(var(--vpa-z-base, 9997) + 3);
+  min-width: 360px;
+  min-height: 260px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 16px);
+  overflow: auto;
+  border-radius: 4px;
+  background: #f0efef;
+  box-shadow: 0 18px 54px rgb(15 23 42 / 20%);
+  color: #1f2937;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+}
+
+.vpa-popup-header {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-bottom: 1px solid #d6d3d3;
+  user-select: none;
+}
+
+.vpa-popup-header strong {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 1.35;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.vpa-popup-header button {
+  height: 26px;
+  padding: 0 8px;
+  border: 1px solid #c8c4c4;
+  border-radius: 4px;
+  background: #fff;
+  color: #334155;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.vpa-all-popup .vpa-download {
+  justify-self: end;
+}
+
+.vpa-markdown a {
+  color: #075985;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.vpa-markdown input[type="checkbox"] {
+  margin: 0 5px 0 0;
+  vertical-align: middle;
+}
+
+.vpa-popup-body {
+  padding: 12px;
+}
+
+.vpa-markdown {
+  color: #2f3743;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.vpa-markdown h1 {
+  margin: 0 0 16px;
+  color: #111827;
+  font-size: 20px;
+}
+
+.vpa-markdown h2,
+.vpa-markdown h3 {
+  margin: 14px 0 8px;
+  color: #111827;
+  font-size: 14px;
+}
+
+.vpa-markdown p {
+  margin: 0 0 12px;
+}
+
+.vpa-markdown ul {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+
+.vpa-markdown blockquote {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border-left: 3px solid #c7c3c3;
+  background: #e8e6e6;
+  color: #4b5563;
+}
+
+.vpa-markdown code {
+  padding: 1px 4px;
+  border-radius: 3px;
+  background: #e9edf3;
+  color: #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+}
+
+.vpa-markdown pre,
+.vpa-mermaid-source,
+.vpa-mermaid-error {
+  margin: 0 0 12px;
+  padding: 10px;
+  overflow: auto;
+  border: 1px solid #d4d0d0;
+  border-radius: 4px;
+  background: #fff;
+  color: #334155;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre;
+}
+
+.vpa-mermaid {
+  margin: 0 0 12px;
+  overflow: auto;
+}
+
+.vpa-mermaid svg {
+  max-width: 100%;
+}
+
+.vpa-mermaid-error {
+  border-color: #fecaca;
+  background: #fff5f5;
+  color: #991b1b;
+}
+
+.vpa-table-wrap {
+  margin: 0 0 12px;
+  overflow-x: auto;
+}
+
+.vpa-table-wrap table {
+  width: 100%;
+  min-width: 360px;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 12px;
+}
+
+.vpa-table-wrap th,
+.vpa-table-wrap td {
+  padding: 7px 9px;
+  border: 1px solid #d4d0d0;
+  text-align: left;
+  vertical-align: top;
+}
+
+.vpa-table-wrap th {
+  background: #e4e1e1;
+  color: #111827;
+  font-weight: 800;
+}
+
+.vpa-resize {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: transparent;
+}
+
+.vpa-resize-left {
+  top: 12px;
+  bottom: 12px;
+  left: 0;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.vpa-resize-right {
+  top: 12px;
+  right: 0;
+  bottom: 12px;
+  width: 8px;
+  cursor: ew-resize;
+}
+
+.vpa-resize-bottom {
+  right: 14px;
+  bottom: 0;
+  left: 14px;
+  height: 10px;
+  cursor: ns-resize;
+}
+
+.vpa-resize-bottom-left,
+.vpa-resize-bottom-right {
+  bottom: 0;
+  width: 14px;
+  height: 14px;
+}
+
+.vpa-resize-bottom-left {
+  left: 0;
+  cursor: nesw-resize;
+}
+
+.vpa-resize-bottom-right {
+  right: 0;
+  cursor: nwse-resize;
+}
+
+.vpa-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 76px;
+  z-index: calc(var(--vpa-z-base, 9997) + 4);
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  border-radius: 8px;
+  opacity: 0;
+  background: #172033;
+  color: #fff;
+  box-shadow: 0 12px 28px rgb(15 23 42 / 18%);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", sans-serif;
+  font-size: 13px;
+  font-weight: 750;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}
+
+.vpa-toast.show {
+  opacity: 1;
+}
+
+.vpa-panel-toggle.is-active {
+  border-color: #63b894;
+  background: #f2fbf6;
+  color: #13724d;
+  box-shadow: 0 10px 26px rgb(15 118 82 / 16%);
+}
+
+.vpa-floating-entries {
+  position: fixed !important;
+  top: var(--bc-space-8, 8px) !important;
+  right: var(--bc-space-12, 12px) !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 2147480100 !important;
+  transform: none !important;
+  display: flex;
+  gap: var(--bc-space-8, 8px);
+}
+.vpa-floating-entries button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bc-space-6, 6px);
+  padding: var(--bc-space-6, 6px) var(--bc-space-12, 12px);
+  border: 1px solid var(--bc-color-border-default, #d9dfeb);
+  border-radius: var(--bc-radius-md, 6px);
+  background: var(--bc-color-bg-surface, #fff);
+  color: var(--bc-color-text-primary, #223450);
+  font: inherit;
+  cursor: pointer;
+}
+.vpa-floating-entries button:hover { background: var(--bc-color-bg-muted, #f5f7fb); }
+.vpa-floating-entries button[aria-pressed="true"] { background: var(--bc-color-bg-accent-subtle, #edf1ff); }
+.vpa-floating-entries button[aria-hidden="true"] { display: none; }
+.vpa-floating-entries svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }
+.vpa-popup .vpa-markdown h3 {border-left:3px solid #4763dc;padding-left:9px;margin:18px 0 9px;color:#223559;font-size:14px}
+.vpa-popup .vpa-table-wrap {border:1px solid #e1e6ef;border-radius:7px}
+.vpa-popup .vpa-table-wrap th {background:#f2f5fa;color:#415676}
+.vpa-popup .vpa-table-wrap td {line-height:1.65;vertical-align:top}
+.vpa-popup .vpa-table-wrap tr:nth-child(even) td {background:#fafbfe}
+body > aside.vpa-panel {position:fixed;inset:52px 0 12px auto;width:min(440px,54vw);height:auto;max-height:none;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;z-index:2147480099;padding:0;background:#fff;border:1px solid #dae1ee;border-radius:12px 0 0 12px;box-shadow:-4px 8px 28px #192c501c;color:#223450;font:13px/1.6 system-ui,sans-serif}
+.vpa-panel .vpa-panel-header {padding:14px 16px 10px;border-bottom:1px solid #e4e9f2}
+.vpa-panel .vpa-panel-title-row,.vpa-panel .vpa-card-heading {display:flex;align-items:center;justify-content:space-between;gap:8px}
+.vpa-panel .vpa-panel-title {font-size:16px;font-weight:650}
+.vpa-panel .vpa-panel-close {border:0;background:transparent;font-size:20px}
+.vpa-panel .vpa-panel-tabs,.vpa-panel .vpa-card-chevron,.vpa-panel .vpa-card-summary {display:none}
+.vpa-panel .vpa-panel-list {min-height:0;overflow:auto;overscroll-behavior:contain;margin:0;padding:8px;background:#f5f7fb}
+.vpa-panel .vpa-card {padding:12px;margin:0 0 8px;background:white;border:1px solid #dde3ec;border-radius:8px}
+.vpa-panel .vpa-card.is-focused {border-color:#526ced;box-shadow:inset 3px 0 #526ced}
+.vpa-panel .vpa-card-main {display:flex;align-items:center;gap:8px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left}
+.vpa-panel .vpa-card-number,.vpa-badge[aria-pressed=true] {color:white;background:#4661df;border-radius:4px;padding:1px 5px}
+.vpa-panel .vpa-type-tag {font-size:11px;color:#66758d}
+.vpa-panel .vpa-card-expand {background:none;border:0;color:#4961c9}
+.vpa-panel .vpa-detail-tabs {display:flex;gap:4px;overflow:auto}
+.vpa-panel .vpa-detail-tabs button {flex:0 0 auto;width:auto;padding:3px 6px;background:#f4f6fa;border:0}
+.vpa-floating-entries .vpa-panel-toggle {display:none!important}
+
+/* Leave the preview drawer close button accessible. */
+dialog.vision-sheet > .vpa-floating-entries { right: 80px !important; }

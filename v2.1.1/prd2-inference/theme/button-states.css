@@ -1,0 +1,111 @@
+/* PRD1 v3 button feedback. Keep the containing form's sizes and spacing.
+   Important rules in this layer also apply to Ant portals mounted outside #root. */
+@layer bootcampButtons {
+  :is(.ant-btn,.bc-btn,.vision-primary,.vision-footer-submit,.vd-action,.vd-files button) {
+    transition: background-color var(--bc-duration-fast), border-color var(--bc-duration-fast), box-shadow var(--bc-duration-fast) !important;
+  }
+  /* The component library inserts an expanding ripple on release. */
+  .ant-wave, .ant-click-animating-node { display:none !important; }
+
+  :where(.ant-btn-primary,.vision-primary,.vision-footer-submit,.bc-btn--primary):not(.ant-btn-dangerous,.ibc-btn-danger-primary,[class*="_managementButtonDanger_"]) {
+    color:var(--bc-color-text-on-action) !important;
+    border-color:transparent !important;
+    background:var(--bc-color-bg-action) !important;
+    box-shadow:var(--bc-shadow-button-primary) !important;
+    &:not(:disabled,.ant-btn-disabled,[aria-disabled=true],[aria-busy=true],.ant-btn-loading) {
+      &:active { background:var(--bc-color-bg-action-pressed) !important; box-shadow:none !important; }
+      &:hover { background:var(--bc-color-bg-action-hover) !important; }
+      &:focus-visible { box-shadow:var(--bc-focus-accent) !important; }
+    }
+    &:is(:disabled,.ant-btn-disabled,[aria-disabled=true]) {
+      background:var(--bc-color-bg-accent-subtle) !important;
+      box-shadow:none !important; opacity:1 !important; cursor:not-allowed !important;
+    }
+  }
+
+  :where(.ant-btn-default,.ibc-btn-outline-blue,.ibc-btn-outline-black,.ibc-btn-secondary,
+         .bc-btn--secondary,.vd-action,.vd-files button):not(.ant-btn-dangerous,.ant-btn-primary,
+         .ant-btn-link,.ant-btn-text,.ant-btn-icon-only,[class*="_presetActions_"]>.ibc-btn-outline-black) {
+    border:1px solid var(--bc-color-border-default) !important;
+    background:var(--bc-color-bg-surface) !important;
+    color:var(--bc-color-text-accent) !important;
+    box-shadow:var(--bc-shadow-button) !important;
+    &:not(:disabled,.ant-btn-disabled,[aria-disabled=true],[aria-busy=true],.ant-btn-loading) {
+      &:hover { background:var(--bc-color-bg-accent-subtle) !important; }
+      &:is(:hover,:focus-visible) {
+        border-color:var(--bc-color-border-accent) !important;
+        box-shadow:var(--bc-focus-accent) !important;
+      }
+      &:active { box-shadow:none !important; }
+    }
+    &:is(:disabled,.ant-btn-disabled,[aria-disabled=true]) {
+      background:var(--bc-color-bg-subtle) !important; color:var(--bc-color-text-disabled) !important;
+      border-color:var(--bc-color-border-subtle) !important; box-shadow:none !important; cursor:not-allowed !important;
+    }
+  }
+
+  :is(.bc-btn--ghost,[class*="_presetActions_"]>.ibc-btn-outline-black) {
+    background:transparent !important; border-color:transparent !important;
+    color:var(--bc-color-text-secondary) !important; box-shadow:none !important;
+    &:hover:not(:disabled,.ant-btn-disabled,[aria-disabled=true]) {
+      color:var(--bc-color-text-primary) !important; background:var(--bc-color-bg-muted) !important;
+    }
+    &:focus-visible { border-color:var(--bc-color-border-accent) !important; box-shadow:var(--bc-focus-accent) !important; }
+    &:is(:disabled,.ant-btn-disabled,[aria-disabled=true]) { color:var(--bc-color-text-disabled) !important; }
+  }
+
+  /* PRD1's dataset dialog has its own confirm fill and disabled opacity. */
+  .inference-picker footer .bc-btn.bc-btn--primary {
+    background:#465be6 !important;
+    &:disabled { background:#455cf0 !important;opacity:.45 !important; }
+  }
+  .inference-picker footer .bc-btn--secondary:not(:hover,:focus-visible) {border-color:#d8dce6 !important;}
+
+  /* Text actions have no filled hover box. Preserve the red delete action. */
+  :is(.ant-btn-link,.ibc-btn-text-blue,.bc-text-btn,.vision-link,[class*="_templateLink_"],[class*="_addCompareModelButton_"],
+      [class*="_linkAction_"],.ant-table [class*="_nameButton_"],.batch-selected-list button) {
+    text-decoration:none !important; background:transparent !important;
+    color:var(--bc-color-text-accent) !important;
+    &:is(:disabled,.ant-btn-disabled,[aria-disabled=true]) { color:var(--bc-color-text-disabled) !important; cursor:not-allowed !important; }
+  }
+  :is(.ant-btn-link.ant-btn-dangerous,.bc-text-btn--danger,[class*="_buttonDanger_"],.batch-selected-list button):not(:disabled,.ant-btn-disabled,[aria-disabled=true]) {
+    color:var(--bc-color-text-danger) !important;
+  }
+  :is(.bc-icon-btn,.ant-btn-icon-only:not(.ant-btn-primary),.vision-add,[class*="_iconActionButton_"],
+      [class*="_searchIconButton_"],.ant-modal-close,.ant-drawer-close:not([class*="_outputExampleDrawer_"] .ant-drawer-close,
+      :where(.ant-drawer-content:has(._detailContent_yw323_115, ._runSummarySection_yw323_137) .ant-drawer-close)),
+      [class*="_copyButton_"],[class*="_copyMessageButton_"],[class*="_messageParamsButton_"],
+      [class*="_compareCloseButton_"],[class*="_compareRemoveButton_"]) {
+    &:hover:not(:disabled,.ant-btn-disabled,[aria-disabled=true]) {
+      background:var(--bc-color-bg-muted) !important; color:var(--bc-color-icon-strong) !important;
+    }
+    &:is(:disabled,.ant-btn-disabled,[aria-disabled=true]) { color:var(--bc-color-icon-disabled) !important; background:transparent !important; }
+  }
+  :is(.ant-btn,.bc-btn,.bc-text-btn,.bc-icon-btn,.vd-action,.vd-files button,.vision-add,.vision-link,
+      .ant-drawer-close,.ant-modal-close,.batch-selected-list button,[class*="_templateLink_"],
+      [class*="_iconActionButton_"],[class*="_nameButton_"],[class*="_copyButton_"],
+      [class*="_copyMessageButton_"],[class*="_messageParamsButton_"],[class*="_compareCloseButton_"],
+      [class*="_compareRemoveButton_"],[class*="_addCompareModelButton_"]):focus-visible {
+    outline:none !important; box-shadow:var(--bc-focus-accent) !important;
+  }
+  :is(.ant-btn-dangerous,.ibc-btn-danger-primary,.bc-btn--danger,[class*="_buttonDanger_"]):focus-visible {
+    box-shadow:var(--bc-focus-danger) !important;
+  }
+  :is(.ant-btn-loading,.bc-btn[aria-busy=true]) { pointer-events:none !important; opacity:.82 !important; }
+  /* A keyboard focus ring must not mask the pressed state. */
+  :is(.ant-btn-primary,.ant-btn-default,.bc-btn--primary,.bc-btn--secondary,.vd-action,.vd-files button):active:focus-visible:not(:disabled) {
+    box-shadow:none !important;
+  }
+  @media (prefers-reduced-motion:reduce) {
+    :is(.ant-btn,.bc-btn,.vision-primary,.vision-footer-submit,.vd-action,.vd-files button) {transition:none !important}
+  }
+}
+
+@layer bootcampButtons {
+  /* 沿用 PRD1 训练日志「导出」的悬浮与按下状态。 */
+  ._runLogViewer_yw323_316 .ant-btn.ant-btn-default:is(:hover, :active):not(:disabled, .ant-btn-disabled, [aria-disabled=true], .ant-btn-loading) {
+    background: #f8f9fb !important;
+    border-color: var(--bc-color-border-accent) !important;
+    box-shadow: var(--bc-shadow-button) !important;
+  }
+}

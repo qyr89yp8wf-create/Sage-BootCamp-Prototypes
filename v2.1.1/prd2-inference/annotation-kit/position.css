@@ -1,0 +1,27 @@
+.vpa-floating-entries {
+  position: fixed !important;
+  top: var(--bc-space-8) !important;
+  right: var(--bc-space-12) !important;
+  left: auto !important;
+  bottom: auto !important;
+  z-index: 2147480100 !important;
+  transform: none !important;
+  display: flex;
+  gap: var(--bc-space-8);
+}
+.vpa-floating-entries button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--bc-space-6);
+  padding: var(--bc-space-6) var(--bc-space-12);
+  border: 1px solid var(--bc-color-border-default);
+  border-radius: var(--bc-radius-md);
+  background: var(--bc-color-bg-surface);
+  color: var(--bc-color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+.vpa-floating-entries button:hover { background: var(--bc-color-bg-muted); }
+.vpa-floating-entries button[aria-pressed="true"] { background: var(--bc-color-bg-accent-subtle); }
+.vpa-floating-entries button[aria-hidden="true"] { display: none; }
+.vpa-floating-entries svg { width: 16px; height: 16px; fill: none; stroke: currentColor; }

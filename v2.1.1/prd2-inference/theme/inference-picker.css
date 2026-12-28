@@ -1,0 +1,71 @@
+/* Match the PRD1 v3 training picker without affecting the other dialogs. */
+dialog.inference-picker[open]{
+  position:fixed;inset:0;margin:auto;display:flex;flex-direction:column;
+  width:min(880px,calc(100vw - 40px));height:min(650px,calc(100dvh - 48px));max-height:calc(100dvh - 48px);
+  box-sizing:border-box;padding:22px 25px;border:0;border-radius:16px;overflow:hidden;
+  color:#394553;background:#fff;box-shadow:0 16px 48px #15203832;font:400 14px/22px var(--bc-font-sans);text-align:left;
+}
+.inference-picker::backdrop{background:rgb(18 19 22 / 66%)}
+.inference-picker :is(table,th,td,strong,small,input,button,span){font-family:var(--bc-font-sans);box-sizing:border-box}
+.inference-picker button{border:0;background:none;cursor:pointer;margin:0}
+.inference-picker header{display:flex;align-items:center;justify-content:space-between;gap:16px;height:30px;padding:0}
+.inference-picker header strong{font-size:16px;font-weight:700}
+.inference-picker header button{padding:1px 6px;font-size:22px;line-height:normal;color:black}
+.inference-picker .prd-picker-toolbar{display:flex;flex-direction:column-reverse;gap:11px;margin:12px 0}
+.inference-picker input[type=search]{font:inherit;color:#000;width:100%;height:33px;border:1px solid #d5d9e4;border-radius:6px;padding:0 12px 0 34px;outline:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23919bad' stroke-width='1.8'%3E%3Ccircle cx='10' cy='10' r='6'/%3E%3Cpath d='m15 15 5 5'/%3E%3C/svg%3E") no-repeat 11px center/15px}
+html[data-bc-layout] .inference-picker input[type=search]:focus{border-color:#8999fb;box-shadow:none!important}
+.inference-picker .prd-picker-tabs{display:flex;gap:24px;border-bottom:1px solid #e7eaf1}
+.inference-picker .prd-picker-tabs button{font:600 14px/22px var(--bc-font-sans);border-bottom:2px solid transparent;padding:8px 2px;color:#8992a4}
+.inference-picker .prd-picker-tabs button[aria-pressed=true]{border-bottom-color:#495ffa;color:#495ffa}
+.inference-picker [data-tip]{position:relative;cursor:default}
+.inference-picker [data-tip]:is(:hover,:focus-visible)::after{content:attr(data-tip);position:absolute;z-index:3;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;background:#273046;color:white;padding:4px 9px;border-radius:5px;font-size:12px}
+.inference-picker .prd-picker-results{flex:0 1 auto;min-height:0;overflow:auto;overscroll-behavior:contain;border:1px solid #e4e8f1;border-radius:10px}
+.inference-picker table{border-collapse:collapse;width:100%;min-width:720px;table-layout:fixed;font-size:13px;text-align:left;color:inherit}
+.inference-picker :is(th,td){padding:4px 16px;border-bottom:1px solid #e8ebf2;font-size:13px;font-weight:400;line-height:20px;height:56px;vertical-align:middle;text-align:left}
+.inference-picker th{height:40px;background:#f8f9fb;padding:8px 16px;color:#242f42;font-weight:500;white-space:nowrap}
+.inference-picker td :is(strong,small){display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inference-picker td strong{color:#465cf0;font-weight:500}
+.inference-picker td small{font-size:10.8333px;color:#858da0;margin-top:3px}
+.inference-picker tbody tr{cursor:pointer}
+.inference-picker tbody tr:hover{background:#f8f9fb}
+.inference-picker input[type=checkbox]{appearance:none;display:block;margin:0;width:16px;height:16px;border:1px solid #d2d8e4;border-radius:4px;background:white;cursor:pointer}
+.inference-picker input:checked{background:#465cf0;border-color:#465cf0}
+.inference-picker input:checked::after{content:'✓';display:block;color:white;text-align:center;font:600 12px/14px system-ui}
+.inference-picker tr.is-unavailable,.inference-picker input:disabled{cursor:not-allowed}
+.inference-picker tr.is-unavailable :is(td,strong,small){color:var(--bc-color-text-disabled,#bfc3d3)}
+.inference-picker input:disabled{background:#edf0f4;border-color:#e0e4eb}
+.inference-picker .prd-picker-empty{height:336px;text-align:center;color:#8490a4;cursor:default}
+.inference-picker .prd-picker-total{display:flex;justify-content:space-between;align-items:center;padding:12px;color:#8490a4}
+.inference-picker .prd-picker-total button{font-size:13.333px;line-height:17px;padding:3px 9px;color:#627095}
+.inference-picker .prd-picker-total button:disabled{color:#aab1c1;cursor:default}
+.inference-picker .prd-picker-total button[aria-label=当前页]{background:#eef2ff;color:#455cf0;border-radius:4px}
+.inference-picker footer{margin-top:auto;padding:16px 0 0;display:flex;gap:10px;align-items:center;border:0}
+.inference-picker .prd-picked-summary{display:flex;align-items:center;flex-wrap:wrap;gap:6px;max-height:70px;overflow:auto;margin-right:auto;color:#697487;font-size:13px}
+.inference-picker .prd-picked-chip{padding:2px 7px;border:1px solid #e3e7ef;border-radius:4px;color:#344157;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.inference-picker footer .bc-btn{display:flex;justify-content:center;align-items:center;flex:none;height:32px;border:1px solid #d8dce6;border-radius:8px;font:inherit;padding:7px 16px;color:#4457f4;background:white;box-shadow:0 1px 2px #0000000d}
+.inference-picker footer .bc-btn--primary{font-weight:400;color:white;background:#465be6;border-color:transparent;box-shadow:none}
+.inference-picker footer .bc-btn--primary:disabled{background:#455cf0;opacity:.45;cursor:not-allowed}
+
+.inference-picker :is(.prd-picker-tabs button,input[type=search],.prd-picked-summary,.prd-picker-total){font-variant-numeric:tabular-nums}
+.inference-picker .prd-picker-results{scrollbar-color:auto}
+
+/* PRD1 model dialog geometry, with API vendors and authorization for inference. */
+.inference-model-picker header{height:28px}
+.inference-model-picker header button{font-family:Arial,sans-serif;line-height:26px}
+.inference-model-picker .prd-picker-tabs{justify-content:space-between;align-items:center;gap:16px}
+.inference-model-picker .inference-vendors{display:flex;gap:24px;white-space:nowrap;overflow-x:auto;scrollbar-width:none}
+.inference-model-picker .inference-vendors button{flex:none}
+.inference-model-picker .prd-picker-tabs select{
+  flex:none;cursor:pointer;appearance:none;border:0;padding:0 20px 0 2px;height:32px;font:inherit;color:#46516a;
+  background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23576477' stroke-width='1.4'%3E%3Cpath d='m3.5 6 4.5 4.5L12.5 6'/%3E%3C/svg%3E") no-repeat right center/14px}
+.inference-model-picker .prd-picker-results{flex:1 1 auto;min-height:0;border:0;border-radius:0;overflow:auto}
+.inference-model-picker .prd-picker-row{
+  display:flex;align-items:center;gap:16px;width:100%;padding:8px;background:none;color:#394553;
+  border:0;border-radius:8px;cursor:pointer;text-align:left;font:inherit;box-sizing:border-box}
+.inference-model-picker .prd-picker-row:is(:hover,[aria-pressed=true]){background:var(--bc-color-bg-accent-subtle,#eef3ff)}
+.inference-model-picker .prd-picker-row img{box-sizing:border-box;flex:none;width:48px;height:48px;padding:6px;object-fit:contain;background:#fff;border:1px solid #d7d8dd;border-radius:16px}
+.inference-model-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inference-auth-badge{flex:none;display:inline-flex;align-items:center;padding:0 7px;line-height:21px;font-size:12px;font-weight:400;border-radius:5px;background:#e6f6ee;color:#08754c}
+.inference-auth-badge[data-ok=false]{color:#c93a3d;background:#fff0ee}
+.inference-model-picker .prd-picker-empty{text-align:center;margin:0;padding:30px;color:#8790a3}
+.inference-model-picker .prd-picker-empty button{margin-left:10px;color:#4457f4;font:inherit}

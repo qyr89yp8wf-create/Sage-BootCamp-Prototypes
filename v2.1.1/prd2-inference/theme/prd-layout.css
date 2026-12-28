@@ -1,0 +1,517 @@
+/* PRD1 v3 component roles applied to the existing PRD2 routes. */
+:root { --prd-rule:1px solid #ebecf0; --prd-nav-width:232px; }
+html[data-nav-size="small"] { --prd-nav-width:64px; }
+#root { --ibc-sidebar-width:var(--prd-nav-width); }
+#root #app > div:has(>div>aside){min-width:0;--ibc-sidebar-width:var(--prd-nav-width);}
+#root #app main {min-width:0;}
+#root aside[class*="_sidebar_"] { box-sizing:border-box; width:var(--prd-nav-width); min-width:var(--prd-nav-width); flex:0 0 var(--prd-nav-width); height:100dvh; padding:16px 8px 12px; gap:8px; background:var(--bc-color-bg-subtle); border-right:var(--prd-rule); font:var(--bc-text-body-14); }
+#root aside [class*="_logoSection_"] { display:flex; justify-content:space-between; align-items:center; padding:0 10px; height:32px; flex:none; }
+#root aside [class*="_logoIcon_"] { width:auto; height:24px; margin:0; }
+#root aside [class*="_logoSection_"] {margin:0;}
+#root aside nav {scrollbar-gutter:auto;}
+#root aside nav::-webkit-scrollbar {width:0;}
+#root aside nav a:last-child[href*="docs"] {margin-top:auto;}
+.shell-toggle { width:28px;height:28px; display:grid;place-items:center;border:0;border-radius:5px;background:transparent;color:var(--bc-color-text-secondary);cursor:pointer; }
+.shell-icon { width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2.25;stroke-linejoin:round;stroke-linecap:round; }
+#root aside nav { display:flex; flex-direction:column; gap:2px; min-height:0; padding:8px 0 0; overflow-y:auto; scrollbar-width:thin; }
+#root aside nav [class*="_section_"] { display:contents; }
+#root aside nav [class*="_sectionTitle_"] { box-sizing:border-box; flex:none;height:38px;margin:0;padding:14px 10px 6px;font:var(--bc-text-label-12);color:var(--bc-color-text-tertiary); }
+#root aside nav a { display:flex;align-items:center;gap:10px;box-sizing:border-box;flex:none;width:100%;height:34px;margin:0;padding:0 10px;border:1px solid transparent;border-radius:var(--bc-radius-md);font:var(--bc-text-body-14);color:var(--bc-color-text-primary); }
+#root aside nav a span { font:inherit;color:inherit; }
+#root aside nav a:has(.shell-icon) [class*="_menuIconWrap_"] { display:none; }
+#root aside nav a:hover,.shell-toggle:hover { background:var(--bc-color-bg-muted);text-decoration:none; }
+#root aside nav a[aria-current=page] { color:var(--bc-color-text-accent);background:var(--bc-color-bg-accent-subtle);font:var(--bc-text-title-14); }
+#root aside [class*="_footer_"] { padding:0;border-top:var(--prd-rule); }
+#root aside [class*="_footerInner_"] { height:40px;padding:0 10px;gap:10px; }
+#root aside[data-collapsed=true] :is([class*="_sectionTitle_"],[class*="_logoIcon_"],[class*="_menuLabel_"],[class*="_username_"],[class*="_messageButton_"]) { display:none; }
+#root aside[data-collapsed=true] :is(nav a,[class*="_logoSection_"],[class*="_footerInner_"]) { justify-content:center;padding-inline:0; }
+#root aside[data-collapsed=true] nav {gap:6px;}
+#root aside :focus-visible,.vision-link:focus-visible { outline:2px solid var(--bc-color-border-accent);outline-offset:-2px; }
+.prd-nav-tip {position:fixed;z-index:1200;padding:5px 10px;border-radius:5px;background:#283247;color:white;font:var(--bc-text-body-13);pointer-events:none}
+.prd-crumb {height:52px;flex:none;box-sizing:border-box;display:flex;align-items:center;padding:0 32px;border-bottom:var(--prd-rule);font:var(--bc-text-label-13);color:var(--bc-color-text-secondary);background:var(--bc-color-bg-surface);}
+html[data-bc-layout=list] #root main [class*="_layout_"]:has(>header) {--tpt-page-padding-inline:24px;}
+html[data-bc-layout=list] #root main .prd-crumb {grid-area:breadcrumb;margin-inline:-24px;}
+html[data-bc-layout=list] #root main [data-bc-list-title]::before {display:none}
+html[data-bc-layout=list] #root main h1 {font:var(--bc-text-heading-20);color:var(--bc-color-text-strong);}
+#root main .ant-table thead>tr>th,.ant-drawer .ant-table thead>tr>th,.ant-modal .ant-table thead>tr>th {height:40px;padding:4px 16px;white-space:nowrap;background:var(--bc-color-bg-subtle);font:var(--bc-text-label-13);color:var(--bc-color-text-strong);border-bottom:var(--prd-rule);}
+#root main .ant-table tbody>tr:not(.ant-table-measure-row,.ant-table-placeholder)>td,.ant-drawer .ant-table tbody>tr:not(.ant-table-measure-row,.ant-table-placeholder)>td,.ant-modal .ant-table tbody>tr:not(.ant-table-measure-row,.ant-table-placeholder)>td {height:56px;padding:4px 16px;border-bottom:var(--prd-rule);font:var(--bc-text-body-13);color:var(--bc-color-text-primary);}
+#root main .ant-table-wrapper:has(+[class*="_pagination"]) tr:last-child td {border-bottom:0}
+#root .ant-table-cell-fix-right {white-space:nowrap;}
+#root .ant-pagination :is(.ant-pagination-item,.ant-pagination-prev,.ant-pagination-next,.ant-select-selector){height:28px;min-height:28px;line-height:26px}
+#root .ant-pagination .ant-select-selection-item {line-height:26px}
+html[data-bc-layout=form] #root main [class*="_layout_"]>header {background:white;padding:24px 32px 12px;}
+html[data-bc-layout=form] #root main h1 {font:var(--bc-text-heading-24);color:var(--bc-color-text-primary);}
+html[data-bc-layout=form] #root main form.ant-form {box-sizing:border-box;width:min(100%,720px);padding:0;border:0;box-shadow:none;border-radius:0;background:transparent;}
+html[data-bc-layout=form] #root main [class*="_layout_"]>[class*="_body_"] {padding-inline:32px;}
+html[data-bc-layout=form] #root main .ant-form-item-label label {font:var(--bc-text-label-13);color:var(--bc-color-text-primary);}
+html[data-bc-layout=form] #root main form :is(h2,h3,[class*="_formSectionTitle_"]){font:var(--bc-text-heading-16);color:var(--bc-color-text-strong);}
+html[data-bc-layout=form] #root main form .ant-table thead>tr>th {height:36px;padding-inline:12px;}
+html[data-bc-layout=form] #root main form .ant-table tbody>tr:not(.ant-table-measure-row,.ant-table-placeholder)>td {height:44px;padding-inline:12px;}
+html[data-bc-layout=form] #root main footer:not(.inference-picker footer) {left:var(--prd-nav-width);padding-inline:32px;}
+html[data-bc-layout=form] #root main footer .ant-btn-primary {order:-1;}
+.ant-drawer .ant-drawer-content,.vision-sheet {border-radius:0;}
+.ant-drawer .ant-drawer-content-wrapper.prd-picker,
+html[data-bc-layout=form] .ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"]) {inset:50% auto auto 50%;width:min(880px,calc(100vw - 40px))!important;height:min(650px,calc(100dvh - 48px)); transform:translate(-50%,-50%)!important;overflow:hidden;border-radius:16px;}
+.ant-modal .ant-modal-content {border-radius:16px;}
+.vision-entry,.vision-sheet,.vpa-floating-entries {font:var(--bc-text-body-14);color:var(--bc-color-text-primary);}
+.vision-entry .vision-link,.vision-sheet .vision-link,.vision-link,.vision-mode-entry {font:var(--bc-text-label-13);color:var(--bc-color-text-accent);text-decoration:none;}
+.vision-link:hover,.vision-mode-entry:hover {text-decoration:none;color:var(--bc-color-bg-action-hover);}
+.vision-mode-entry {align-self:center;margin:0 12px;}
+.vision-sheet h2 {font:var(--bc-text-heading-20);}
+.vision-sheet h3,.vision-entry h3 {font:var(--bc-text-heading-16);}
+.vision-feedback,.vision-meta {font:var(--bc-text-caption-12);color:var(--bc-color-text-secondary);}
+.vision-upload {border:1px dashed var(--bc-color-border-default);border-radius:var(--bc-radius-md);background:var(--bc-color-bg-subtle);width:100%;padding:18px;text-align:center;cursor:pointer;color:var(--bc-color-text-accent);}
+.vision-upload:is(:hover,:focus-visible){border-color:var(--bc-color-border-accent);}
+.vision-zip-error {max-width:240px;color:var(--bc-color-status-danger-text);font:var(--bc-text-caption-12);}
+.vision-footer-submit:disabled {opacity:.5;cursor:not-allowed;}
+@media(max-width:1100px){html[data-bc-layout=list] #root [class*="_toolbarRow_"]>.ibc-pill-search-input{width:min(220px,20vw)}}
+.prd-contents{width:136px;padding-left:16px;border-left:var(--prd-rule);display:grid;gap:4px;font:var(--bc-text-body-13);}
+.prd-contents strong{font:var(--bc-text-label-13);margin-bottom:6px;}
+.prd-contents button{padding:5px 10px;text-align:left;border:0;border-left:2px solid var(--bc-color-border-subtle);background:none;color:var(--bc-color-text-secondary);cursor:pointer;}
+.prd-contents button[aria-current=location]{color:var(--bc-color-text-accent);border-color:var(--bc-color-border-accent);}
+#root form [data-section-no]::before{content:"";display:inline-block;width:3px;height:16px;margin-right:9px;vertical-align:-2px;border-radius:2px;background:var(--bc-color-border-accent);}
+#root form [class*="_formSectionMarker_"]{display:none;}
+html[data-bc-layout=form] #root main [class*="_layout_"]>header {padding-top:32px;}
+html[data-bc-layout=form] #root main .prd-crumb {padding-left:60px;}
+html[data-bc-layout=form] #root main header [class*="_backButton_"] {position:absolute;left:28px;top:-40px;}
+html[data-bc-layout=list] #root main [class*="_layout_"]>header,
+html[data-bc-layout=list] #root main [class*="_layout_"]>[class*="_toolbar_"] {margin-top:18px;margin-bottom:23px;}
+html[data-bc-layout=form] #root form [class*="_stepPanelContent_"]{padding-inline:0;}
+html[data-bc-layout=form] #root .ant-form-item-explain-error {font:var(--bc-text-caption-12);color:var(--bc-color-text-danger);}
+.vision-sheet::backdrop{background:rgb(24 32 50 / 28%);}
+.vision-chat details summary{cursor:pointer;color:var(--bc-color-text-accent);font:var(--bc-text-label-13);}
+html[data-bc-layout=form] #root main [class*="_layout_"]>[class*="_body_"]{background:white;}
+#root aside nav a[aria-label="帮助文档"] {margin-top:auto;}
+.prd-modality{display:inline-flex;padding:2px 8px;border-radius:4px;background:var(--bc-color-bg-muted);font:var(--bc-text-label-12);}
+.vision-upload{min-height:112px;}
+.vision-name-error{margin:4px 0 0;font:var(--bc-text-caption-12);color:var(--bc-color-text-danger);}
+/* Batch creation uses one field column, including advanced settings. */
+#root form:has([class*="_executionGrid_"]) :is([class*="_subsectionHeader_"],[class*="_selectedDatasetSummary_"],[class*="_jsonItem_"] .ant-form-item-extra,.ant-input-number) {box-sizing:border-box;width:100%;max-width:100%;}
+#root form [class*="_jsonEditor_"] {box-sizing:border-box;width:100%!important;}
+#root form [class*="_executionGrid_"] {grid-template-columns:minmax(0,1fr);}
+#root .ant-input-affix-wrapper:has(input[aria-invalid=true]){border-color:var(--bc-color-border-danger);}
+
+/* Match the action group in the PRD1 creation forms. */
+html[data-bc-layout=form] #root main footer:has([class*="_presetActions_"]){
+  display:flex;align-items:center;box-sizing:border-box;height:68px;min-height:68px;padding:0 32px;border:0;
+}
+#root main footer [class*="_presetActions_"],#root main footer [class*="_primaryGroup_"]{gap:12px;}
+#root main footer [class*="_presetActions_"] :is(.ant-btn,.vision-footer-submit){
+  box-sizing:border-box;min-width:0!important;width:max-content!important;min-height:36px!important;height:36px!important;
+  padding:0 16px!important;font:var(--bc-text-title-14);border-radius:8px;
+}
+/* Selected inference datasets, matching the training form's compact file list. */
+.batch-selected-list {box-sizing:border-box;width:100%;min-width:0;overflow-x:auto;border:1px solid #ebecf0;border-radius:8px;background:white;}
+.batch-selected-list table {width:100%;min-width:580px;table-layout:fixed;border-spacing:0;text-align:left;color:#344054;font:inherit;font-size:13px;}
+.batch-selected-list :is(th,td) {box-sizing:border-box;padding:0 12px;height:44px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-bottom:1px solid #ebecf0;}
+.batch-selected-list th {height:36px;background:#f8f9fb;font-weight:500;color:#1d2939;}
+.batch-selected-list th:first-child {width:32%;}
+.batch-selected-list :is(th,td):nth-child(2) {width:13%;text-align:right;}
+.batch-selected-list th:nth-child(3) {width:27%;}
+.batch-selected-list :is(th,td):last-child {width:72px;text-align:center;padding:0 8px;}
+.batch-selected-list tr:last-child td {border-bottom:0;}
+.batch-selected-list button {border:0;background:none;padding:4px;color:#f04438;font:inherit;cursor:pointer;}
+.prd-nav-bubble,.prd-inbox{position:fixed;z-index:1100;font:13px/1.5 system-ui,sans-serif;box-shadow:0 6px 24px #20283b24}
+.prd-nav-bubble{padding:5px 10px;border-radius:5px;background:#283247;color:white;pointer-events:none}
+.prd-inbox{width:min(378px,85vw);background:white;border:1px solid #e5e8ee;border-radius:10px;color:#283043}
+.prd-inbox header{display:flex;justify-content:space-between;padding:14px 20px;border-bottom:1px solid #edf0f4}.prd-inbox header span{color:#bfc5cf}.prd-inbox section{text-align:center;padding:40px 10px 36px}.prd-inbox svg{display:block;margin:8px auto 22px;width:42px;height:34px;stroke:#cfd5e5;fill:#f7f8fb}.prd-inbox p{color:#8992a5;margin:8px}
+/* PRD1 v3 • navigation, crumbs and list geometry */
+#root #app aside[class*="_sidebar_"]{background:var(--bc-color-bg-subtle)!important;border-right:var(--prd-rule)!important}
+#root #app aside nav a[aria-disabled]{cursor:default}
+#root #app aside nav a[aria-disabled]:hover{background:transparent}
+#root #app aside [class*="_footer_"]{padding:8px 0 0;background:none}
+#root #app aside [class*="_footerInner_"]{background:none;border:0}
+#root #app aside [class*="_avatarInner_"]{height:28px;width:28px;background:#464b54}
+#root #app aside [class*="_username_"]{font:var(--bc-text-body-13)}
+#root #app aside [class*="_messageButton_"] img{width:16px;height:16px}
+#root #app aside .shell-toggle svg{stroke-width:1.6}
+#root #app main .prd-crumb{font:var(--bc-text-body-13);color:var(--bc-color-text-tertiary);padding-inline:32px;gap:6px}
+#root .prd-crumb a{color:inherit;text-decoration:none}
+#root .prd-crumb a:hover{color:var(--bc-color-text-accent)}
+#root .prd-crumb svg{width:16px;height:16px;stroke:currentColor;stroke-width:2.25;fill:none}
+#root .prd-crumb span[aria-current]{font:var(--bc-text-label-13);color:var(--bc-color-text-strong)}
+html:is([data-bc-layout=list],[data-bc-layout=inference]) #root #app main .prd-crumb{height:46px;padding-inline:24px}
+html[data-bc-layout=list] #root #app main [class*="_layout_"]>:is(header,[class*="_toolbar_"]){margin-top:25px;margin-bottom:24px}
+html[data-bc-layout=list] #root #app main [class*="_introCard_"]{padding:18px 20px;background:var(--bc-color-bg-subtle);min-height:102px}
+#root #app main [class*="_introCard_"] [class*="_head_"] [class*="_title_"]{font:var(--bc-text-title-14);color:var(--bc-color-text-primary)}
+#root #app main [class*="_introCard_"] [class*="_desc_"]{font:var(--bc-text-body-13);color:var(--bc-color-text-tertiary)}
+#root #app main [class*="_foldBtn_"]{font:var(--bc-text-body-14);color:var(--bc-color-text-secondary)}
+#root #app main [class*="_toolbarRow_"]>.ibc-pill-search-input{width:280px}
+#root #app main [class*="_toolbarRow_"]>.ibc-pill-search-input input{font:var(--bc-text-body-14)}
+#root #app main [class*="_toolbarRow_"] .ant-btn-primary{padding:0 12px;gap:6px;min-width:0;font:var(--bc-text-label-13)}
+#root #app main [class*="_toolbarRow_"] .ant-btn-primary svg{width:14px;height:14px}
+#root #app main .ant-table-cell{border-bottom-color:var(--bc-color-border-subtle)}
+#root #app main .ant-table :is([class*="_nameButton_"],[class*="_datasetName_"],[class*="_modelName_"]){font:var(--bc-text-body-13)}
+#root #app main .ant-table [class*="_idText_"]{font:12px/18px var(--bc-font-mono);color:var(--bc-color-text-tertiary)}
+#root #app main .ant-table [class*="_statusTag_"]{font:var(--bc-text-label-12);border-radius:999px;padding:2px 8px}
+#root #app main .ant-table .ant-progress-status-success .ant-progress-bg{background:var(--bc-color-status-success-text)!important}
+#root #app main .ant-table .ant-progress-outer{width:60px!important}
+#root #app main .ant-table .ant-progress-bg{height:8px!important}
+#root #app main .ant-table .ant-table-cell-fix-right{background-color:var(--bc-color-bg-surface)}
+#root #app main .ant-table thead .ant-table-cell-fix-right{background:var(--bc-color-bg-subtle)}
+#root #app main .ant-table .ant-table-cell-fix-right:before{display:none}
+#root #app main .ant-table .ant-table-cell-fix-right:after{box-shadow:none}
+#root #app main .ant-table-ping-right .ant-table-cell-fix-right-first:after{box-shadow:inset -9px 0 8px -8px rgb(19 24 38 / 14%)}
+#root #app main .ant-table .ibc-table-action-column .ant-btn-link{font:var(--bc-text-body-14)}
+#root #app main .prd-modality{background:none;padding:0;font:inherit}
+#root #app main .ant-table tbody tr:last-child td{border-bottom:0}
+#root #app main .ant-pagination{font:var(--bc-text-body-13)}
+#root #app main .ant-pagination .ant-select-selector{font:var(--bc-text-body-13)}
+/* All primary fields use the same column. A sticky TOC starts at the page title. */
+html[data-bc-layout=form] #root #app main [class*="_layout_"]>header{padding:32px 32px 8px}
+html[data-bc-layout=form] #root #app main header [class*="_backButton_"]{display:none}
+html[data-bc-layout=form] #root #app main [class*="_layout_"]{position:relative}
+@media(min-width:900px){
+
+  #root #app main .prd-contents{position:absolute;top:84px;left:min(816px,calc(100% - 168px));display:flex;flex-direction:column;gap:12px;width:156px;max-height:calc(100dvh - 180px);overflow:auto}
+}
+#root #app .prd-contents strong{font:var(--bc-text-label-12);margin:0;color:var(--bc-color-text-placeholder)}
+#root #app .prd-contents button{padding:0;border:0;color:var(--bc-color-text-secondary);font:var(--bc-text-body-13);line-height:20px}
+#root #app .prd-contents button[aria-current=location]{color:var(--bc-color-text-strong);font-weight:500}
+#root #app .prd-contents button:hover{color:var(--bc-color-text-accent)}
+#root #app form .ant-form-item-label{padding:0 0 8px;line-height:20px}
+#root #app form .ant-form-item-label label{height:20px;line-height:20px}
+#root #app form .ant-form-item-required::before,#root #app form [class*="_formLabelContent_"] img{display:none!important}
+#root #app form .ant-form-item-required::after,.prd-file-label::after{display:inline-block!important;visibility:visible!important;content:"*" !important;font:var(--bc-text-label-13);margin:0 0 0 5px;color:var(--bc-color-text-danger)}
+#root #app form :is(.ant-form-item-extra,.prd-upload-help,.vision-meta,[class*="_inferenceTemplateHelp_"]){font:var(--bc-text-caption-12);color:var(--bc-color-text-tertiary);min-height:0}
+#root #app form .ant-form-item-extra{margin-top:8px}
+#root #app form .ant-form-item-control-input{min-height:0}
+#root #app form .ant-input-affix-wrapper:has(#name){height:36px;padding:0 12px}
+#root #app form .ant-input-affix-wrapper:has(#description){height:80px!important;min-height:80px;padding:0}
+#root #app form textarea#description{min-height:78px!important;height:78px!important;max-height:78px;padding:8px 12px}
+#root #app form .ant-input-suffix{font:var(--bc-text-body-13);color:var(--bc-color-text-placeholder)}
+#root #app form .ant-input-data-count{font:var(--bc-text-caption-12);right:12px;bottom:6px}
+#root #app form .ant-input-affix-wrapper:not(:hover,:focus-within,.ant-input-status-error){border-color:var(--bc-color-border-default)}
+#root #app form .ant-input:focus{box-shadow:none}
+#root #app form #modalityType{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+#root #app form #modalityType label{padding:16px;min-height:80px;height:auto;background:white!important;width:100%;margin:0;align-items:flex-start;gap:12px}
+#root #app form #modalityType .ant-radio{margin-top:0;align-self:flex-start}
+#root #app form #modalityType .ant-radio-checked .ant-radio-inner{background:radial-gradient(circle,white 0 3px,var(--bc-color-bg-action) 3.5px);border-color:transparent}
+#root #app form #modalityType .ant-radio-inner:after{display:none}
+#root #app form #modalityType [class*="_title_"]{font:var(--bc-text-title-14)}
+#root #app form #modalityType [class*="_desc_"]{font:var(--bc-text-body-13);color:var(--bc-color-text-secondary)}
+#root #app form #modalityType .ant-radio-wrapper-checked{border-color:var(--bc-color-border-accent)}
+#root #app form :is(#apiKeyModelId,#datasetIds) .ant-btn{font:var(--bc-text-label-13);height:32px!important;min-height:32px!important;border-radius:8px;min-width:0;padding:0 12px}
+#root #app main form .batch-selected-list table{font:var(--bc-text-body-13);color:var(--bc-color-text-primary)}
+#root #app main form .batch-selected-list th{font:var(--bc-text-label-13);color:var(--bc-color-text-strong)}
+#root #app main form .batch-selected-list button{color:var(--bc-color-text-danger)}
+#root #app main footer:has([class*="_presetActions_"]){box-shadow:var(--bc-shadow-bar)}
+#root #app main footer [class*="_presetActions_"] .ant-btn{padding:0 16px!important;border-radius:8px!important}
+/* Shared upload and online instructions */
+#root #app form [class*="_uploadFormItem_"],#root #app form [class*="_uploadDragger_"]{display:block;width:100%!important;max-width:100%!important}
+#root #app form .ant-upload-drag{width:100%!important;max-width:none!important;background:var(--bc-color-bg-subtle);padding:32px 24px;border-radius:12px;height:auto}
+#root #app form .ant-upload-drag:hover{background:var(--bc-color-bg-accent-subtle);border-color:var(--bc-color-border-accent)}
+#root #app form .ant-upload-drag .ant-upload-btn{padding:0}
+#root #app form .ant-upload-drag-container [class*="_uploadDraggerIcon_"]{margin:0 0 10px;line-height:20px}
+#root #app form .ant-upload-drag-container [class*="_uploadDraggerIcon_"] svg{width:20px;height:20px;font-size:20px}
+#root #app form .ant-upload-drag-container [class*="_uploadDraggerTitle_"]{font:var(--bc-text-title-14);color:var(--bc-color-text-primary);margin:0 0 6px}
+#root #app form .ant-upload-drag-container [class*="_uploadDraggerHint_"]{font:var(--bc-text-caption-12);color:var(--bc-color-text-tertiary)}
+#root #app form [class*="_uploadFormItem_"]:before{display:block;content:"数据文件  *";color:var(--bc-color-text-primary);font:var(--bc-text-label-13);margin-bottom:8px}
+#vision-chat .vision-feedback:not(:empty){color:var(--bc-color-text-danger);display:block;flex-basis:100%;margin:4px 0}
+html[data-bc-layout=inference] #root #app main [class*="_verifyPage_"]{background:white}
+html[data-bc-layout=inference] #root #app main [class*="_pageHeader_"]{padding:0 24px;height:80px;min-height:80px;border:0}
+html[data-bc-layout=inference] #root #app main h1{color:var(--bc-color-text-strong);font:var(--bc-text-heading-20)}
+html[data-bc-layout=inference] #root #app main [class*="_modeSwitch_"]{background:var(--bc-color-bg-muted);border-radius:8px}
+html[data-bc-layout=inference] #root #app main [class*="_singleWorkspace_"],html[data-bc-layout=inference] #root #app main [class*="_compareWorkspace_"]{margin:0;padding:0 24px;min-height:0}
+#root #app main [class*="_workspaceHeader_"]{width:100%;border-bottom:var(--prd-rule)}
+#root #app main [class*="_conversationPanel_"]{border:var(--prd-rule);box-shadow:var(--bc-shadow-sm)}
+#root #app main [class*="_inputArea_"]{border:1px solid var(--bc-color-border-default)}
+#root #app main [class*="_inputArea_"]:focus-within{border-color:var(--bc-color-border-accent)}
+#root #app main [class*="_disclaimer_"]{font:var(--bc-text-caption-12)}
+@media(max-width:970px){#root #app main .ibc-pill-search-input{max-width:180px}#root #app main .prd-crumb{font-size:12px}}
+/* Keep the directory outside both scrolling canvases, including long ZIP results. */
+html[data-bc-layout=form] #root #app main [class*="_layout_"]>header{padding-bottom:24px}
+html[data-bc-layout=form] #root #app main [class*="_layout_"]:has(>.prd-contents)>[class*="_body_"]{display:block;min-height:0;overflow:auto;padding:0 32px 104px}
+html[data-bc-layout=form] #root #app main [class*="_layout_"]:has(>.prd-contents)>[class*="_body_"]>form.ant-form{width:min(720px,calc(100% - 200px));max-width:100%;height:auto;overflow:visible;padding:0}
+html[data-bc-layout=form] #root #app main .prd-contents{z-index:41;box-sizing:border-box;left:min(816px,calc(100% - 168px))}
+@media(max-width:899px){
+  html[data-bc-layout=form] #root #app main [class*="_layout_"]:has(>.prd-contents)>[class*="_body_"]>form.ant-form{width:100%}
+  html[data-bc-layout=form] #root #app main .prd-contents{display:none}
+}
+#root #app main form .ant-form-item-label{height:28px;display:flex;align-items:flex-start}
+#root #app main form .ant-form-item-label>label{height:20px!important;min-height:20px!important;font:var(--bc-text-label-13)!important}
+#root #app main form [class*="_fieldLabel_"]{font:inherit}
+#root #app main form .ant-input-textarea-affix-wrapper .ant-input-suffix{inset:0!important;width:100%;height:100%;pointer-events:none}
+#root #app main form .ant-input-data-count{left:auto!important;top:auto!important;bottom:6px!important;right:12px!important;line-height:18px!important;transform:none!important}
+#root #app main form #modalityType .ant-radio-checked .ant-radio-inner{background:radial-gradient(circle,white 0 3px,#415be4 3.5px)!important;border-color:transparent!important}
+#root #app main form #modalityType .ant-radio{margin-top:0;top:0}
+#root #app main form [class*="_uploadFormItem_"]::before{content:none}
+.prd-file-label{display:block;color:var(--bc-color-text-primary);font:var(--bc-text-label-13);margin-bottom:8px}
+#root #app main form .ant-upload-drag{padding:32px 24px!important}
+#root #app main form .ant-upload-drag .ant-upload-btn{padding:0!important}
+#root #app main form [class*="_uploadDraggerIcon_"]{height:20px!important;min-height:0;display:flex;justify-content:center;color:var(--bc-color-icon-default)}
+#root #app main form [class*="_uploadDraggerIcon_"] svg{display:block}
+#root #app main form #datasetIds{box-sizing:border-box;width:100%;padding:0;max-width:100%;align-items:flex-start;gap:12px}
+#root #app main form #datasetIds [class*="_inlineActionField_"]{min-height:32px}
+#root #app main form [class*="_selectedModelName_"]{font:var(--bc-text-title-14);color:var(--bc-color-text-primary)}
+#root #app main form [class*="_selectedModelLogo_"]{height:24px;width:24px}
+#root #app main form [class*="_executionGrid_"]{gap:24px}
+#root #app main form [class*="_executionGrid_"] .ant-input-number{width:100%!important;max-width:none;height:36px}
+#root #app main form [class*="_executionGrid_"] .ant-input-number-input{height:34px}
+#root #app main footer [class*="_presetActions_"] .ant-btn-primary{border:1px solid transparent!important}
+html[data-bc-layout=inference] #root #app main [class*="_verifyPage_"]{padding-inline:0}
+html[data-bc-layout=inference] #root #app main [class*="_verifyPage_"]::before,html[data-bc-layout=inference] #root #app main [class*="_workspaceHeader_"]::after{display:none}
+html[data-bc-layout=inference] #root #app main [class*="_pageActions_"]{position:static}
+html[data-bc-layout=inference] #root #app main [class*="_verifyPage_"]>.prd-crumb{margin:0;width:100%}
+html[data-bc-layout=inference] #root #app main [class*="_compareSelectPanel_"]{margin:0 24px}
+html[data-bc-layout=inference] #root #app main [class*="_compareWorkspace_"] [class*="_compareSelectPanel_"]{margin:0}
+html[data-bc-layout=inference] #root #app main [class*="_newSessionButton_"]{height:32px;font:var(--bc-text-label-13);padding:0 12px}
+#root #app .ant-table .ant-table-thead th:first-child:not(.ant-table-selection-column){width:240px}
+#root #app main .ant-table .ant-progress-status-success .ant-progress-bg{background:#12985e!important}
+
+#root #app main form #modalityType .ant-radio{position:absolute;top:16px!important;right:16px!important}
+#root #app main form #modalityType .ant-radio-wrapper{position:relative}
+#root #app main form #datasetIds{min-width:0;display:flex;flex-direction:column}
+#root #app main form #datasetIds .batch-selected-list{width:100%;max-width:100%}
+#root #app main form #datasetIds .batch-selected-list table{min-width:510px}
+#root #app main form #datasetIds th:nth-child(3){width:30%}
+#root #app main form [class*="_executionGrid_"] .ant-form-item{margin-bottom:0}
+#root #app main .ant-table .ant-table-thead th{color:var(--bc-color-text-strong)}
+#root #app main [class*="_foldBtn_"] [class*="_foldText_"]{font:var(--bc-text-body-14)}
+#root #app main [class*="_introCard_"] [class*="_head_"] [class*="_title_"]{color:var(--bc-color-text-strong)}
+#root #app main [class*="_workspaceHeader_"]::before{display:none}
+html[data-bc-layout=inference] #root #app [class*="_compareToolbar_"] p{font:var(--bc-text-body-13);color:var(--bc-color-text-secondary)}
+body:has(.ant-drawer-open,.ant-modal-wrap:not([style*="display: none"]),dialog[open]) .vpa-floating-entries:not(:has([aria-pressed=true])){visibility:hidden!important;pointer-events:none}
+body .ant-drawer .ant-drawer-content-wrapper:not(.prd-picker):not(:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])) .ant-drawer-content{border-radius:0!important}
+body .ant-drawer :is(.prd-picker,.ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])) .ant-drawer-header{padding:22px 25px 12px;border:0}
+body .ant-drawer :is(.prd-picker,.ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])) .ant-drawer-body{padding:0 25px 16px}
+body .ant-drawer :is(.prd-picker,.ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])) .ant-drawer-footer{padding:16px 25px 22px;border:0}
+body .ant-drawer :is(.prd-picker,.ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])) .ant-drawer-footer button{min-width:0!important;width:auto!important;height:36px!important;padding:0 16px!important;border-radius:8px!important}
+body .ant-drawer .prd-picker .ant-table-wrapper{border:var(--prd-rule);border-radius:10px;overflow:hidden}
+body .ant-drawer .prd-picker .ant-table .ant-table-selection-column{padding:0 8px}
+body .ant-drawer .prd-picker [class*="_drawerDatasetName_"]{font:var(--bc-text-body-13);color:var(--bc-color-text-accent)}
+.vision-sheet{box-sizing:border-box;max-width:100vw;width:min(600px,100vw)}
+.vision-sheet header{position:sticky;top:0;background:white;z-index:1;padding:24px}
+.vision-sheet header h2{font:var(--bc-text-heading-16);color:var(--bc-color-text-strong)}
+.vision-sheet section,.vision-sheet article{overflow-wrap:anywhere}
+.vision-sheet pre{font:13px/20px var(--bc-font-mono)}
+.vision-sheet select{border:1px solid var(--bc-color-border-default);border-radius:8px;height:32px;padding:0 10px;color:inherit}
+.vision-sheet article h3{font:var(--bc-text-title-14)}
+.vision-sheet article p{font:var(--bc-text-body-13)}
+
+/* Same column boundaries before and after an input dataset is selected. */
+#root #app form .ant-form-item:has(#datasetIds) :is(.ant-form-item-control,.ant-form-item-control-input,.ant-form-item-control-input-content){padding-inline:0!important;max-width:100%!important;min-width:0;width:100%!important;box-sizing:border-box}
+#root #app form .ant-form-item:has(#datasetIds){margin-inline:0!important;padding-inline:0!important}
+#root #app main form #datasetIds{margin:0!important;width:100%!important;max-width:none!important}
+#root #app main form #datasetIds .batch-selected-list th:nth-child(1){width:auto}
+#root #app main form #datasetIds .batch-selected-list th:nth-child(2){width:76px}
+#root #app main form #datasetIds .batch-selected-list th:nth-child(3){width:166px}
+#root #app main form #datasetIds .batch-selected-list th:nth-child(4){width:84px}
+#root #app main form #datasetIds .batch-selected-list th:nth-child(5){width:72px}
+#root #app main form #datasetIds .batch-selected-list{margin:0!important;min-width:0}
+#root #app main form #datasetIds .batch-selected-list table{min-width:496px}
+#root #app main form :is(.ant-input-affix-wrapper,.ant-input){line-height:22px}
+#root #app main form #name{padding-inline:2px}
+#root #app main form .ant-form-item-label>label{width:100%;justify-content:flex-start}
+#root #app main form [class*="_formSectionHeader_"] [class*="_formSectionTitle_"]:before{margin-right:8px}
+#root #app main [class*="_compareWorkspace_"]>[class*="_compareGrid_"]{order:1}
+#root #app main [class*="_compareWorkspace_"]>[class*="_inputArea_"]{order:3}
+#root #app main [class*="_compareWorkspace_"]>[class*="_disclaimer_"]{order:4}
+#root #app main [class*="_introCard_"] [class*="_head_"] [class*="_title_"]{color:var(--bc-color-text-primary)}
+html[data-bc-layout=list] #root #app main .ant-table :is(th,td):first-child{padding:0 12px 0 16px}
+body .ant-drawer .ant-drawer-content-wrapper.prd-picker{border-radius:16px!important;width:min(880px,calc(100vw - 40px))!important;height:min(650px,calc(100dvh - 48px))!important}
+body .ant-drawer .ant-drawer-content-wrapper.prd-picker .ant-drawer-header,body .ant-drawer .ant-drawer-content-wrapper.prd-picker .ant-drawer-body,body .ant-drawer .ant-drawer-content-wrapper.prd-picker .ant-drawer-footer{padding-inline:25px!important}
+body .ant-drawer .ant-drawer-content-wrapper.prd-picker .ant-drawer-footer button{min-width:0!important;width:auto!important}
+body .ant-drawer .ant-drawer-content-wrapper:not(.prd-picker):not(:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"])){border-radius:0!important}
+body:has(.ant-drawer-open,.ant-modal-wrap:not([style*="display: none"])) .vpa-floating-entries{display:none!important}
+
+body .ant-drawer .ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"]){overflow:hidden!important;border-radius:16px!important}
+body .ant-drawer .ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"]) .ant-drawer-footer button.ant-btn{padding:0 16px!important;min-width:0!important;width:auto!important;height:36px!important}
+body .ant-drawer .ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"]) :is(.ant-drawer-header,.ant-drawer-body,.ant-drawer-footer){padding-inline:25px!important}
+body .ant-drawer .ant-drawer-content-wrapper:has([class*="_datasetDrawer_"],[class*="_modelDrawer_"]) .ant-drawer-footer [class*="_actionRow_"]{justify-content:flex-end}
+#root #app form .ant-form-item:has(#datasetIds) .ant-form-item-control{align-items:stretch;display:flex;flex-direction:column;padding:0!important}
+#root #app form .ant-form-item:has(#datasetIds) .ant-form-item-control-input{flex:none;display:block;margin:0!important;align-self:stretch;min-width:100%}
+#root #app form .ant-form-item:has(#datasetIds) .ant-form-item-control-input-content{display:block;min-width:100%}
+
+/* Online chat. Keep the last row available to the image picker and Send. */
+html[data-bc-layout=inference] #root #app main [class*="_pageActions_"]{padding-right:122px}
+html[data-bc-layout=inference] body .vpa-floating-entries{top:22px!important;right:24px!important}
+#root #app main [class*="_inputArea_"]:has(#vision-chat){
+  position:relative;display:block;flex:none;height:126px;border-radius:18px;padding:12px 16px;
+}
+#root #app main [class*="_inputArea_"]>#vision-chat+button{position:absolute;right:16px;bottom:12px}
+#root #app #vision-chat{height:100%;display:flex;flex-direction:column;gap:6px;min-width:0}
+#vision-chat .vision-editor,.vision-message{
+  color:var(--bc-color-text-primary);font:var(--bc-text-body-14);line-height:26px;
+  overflow-wrap:anywhere;white-space:pre-wrap;white-space:break-spaces;
+}
+#vision-chat .vision-editor{flex:1 1 auto;min-height:0;outline:none;overflow:auto;cursor:text}
+#vision-chat .vision-editor:empty:before{content:attr(data-placeholder);color:#939bad;pointer-events:none}
+#vision-chat .vision-editor[aria-disabled=true]{cursor:default}
+#vision-chat .vision-tools-row{display:flex;gap:10px;align-items:center;margin-right:66px;height:32px;flex:none}
+#vision-chat .vision-feedback{min-width:0;overflow:auto;max-height:32px;font-size:12px;line-height:16px;overflow-wrap:anywhere}
+#vision-chat .vision-add-wrap{position:relative;display:flex;margin-left:-5px}
+#vision-chat .vision-add{width:32px;height:32px;border:0;border-radius:8px;display:grid;place-items:center;background:transparent;color:var(--bc-color-text-secondary);cursor:pointer;padding:0}
+#vision-chat .vision-add:disabled{cursor:not-allowed;color:#a9afbd;pointer-events:none}
+#vision-add-tip{position:absolute;z-index:6;bottom:0;left:calc(100% + 8px);width:max-content;max-width:min(50vw,100vw - 440px);padding:6px 12px;
+  border-radius:8px;box-shadow:0 4px 18px #121c3414;background:#252c3c;color:white;font:var(--bc-text-body-13);font-weight:400;
+  visibility:hidden;opacity:0;pointer-events:none;transition:opacity .12s ease}
+#vision-add-tip:after{position:absolute;bottom:11px;right:100%;content:"";border:5px solid transparent;border-right-color:#252c3c}
+#vision-chat .vision-add-wrap:is(:hover,:has(:focus-visible)) #vision-add-tip{visibility:visible;opacity:1}
+#vision-chat .vision-chip{
+  display:inline-flex;vertical-align:middle;align-items:center;gap:1px;margin:-2px 4px 0;
+  padding:0 8px 0 4px;height:23px;max-width:min(280px,90%);border-radius:12px;
+  background:var(--bc-color-bg-muted);color:var(--bc-color-text-primary);font:var(--bc-text-label-13);
+  user-select:all;
+}
+#vision-chat .vision-chip button{cursor:pointer;border:0;padding:0;background:none;color:inherit;font:inherit;height:100%}
+#vision-chat .vision-chip .vision-chip-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#vision-chat .vision-chip .vision-chip-remove{display:grid;place-items:center;flex:none;width:21px;color:var(--bc-color-icon-accent)}
+#vision-chat .vision-chip svg{width:14px;height:14px;pointer-events:none}
+#vision-chat .vision-chip .vision-cross{display:none}
+#vision-chat .vision-chip:is(:hover,:focus-within){background:var(--bc-color-border-subtle)}
+#vision-chat .vision-chip:is(:hover,:focus-within) g{display:none}
+#vision-chat .vision-chip:is(:hover,:focus-within) .vision-cross{display:block;color:var(--bc-color-icon-strong)}
+#root main [class*="_userMessage_"] [class*="_messageContent_"]:has(>.vision-message){
+  border-radius:16px;background:var(--bc-color-bg-muted);padding:10px 12px;
+}
+.vision-message{color:var(--bc-color-text-strong);line-height:25px}
+.vision-message .vision-sent-image{
+  display:inline-flex;vertical-align:middle;align-items:center;gap:5px;max-width:min(280px,calc(100% - 8px));
+  height:23px;padding:0 8px;margin:-2px 4px 0;border:0;border-radius:12px;cursor:zoom-in;
+  font:var(--bc-text-label-13);color:var(--bc-color-text-strong);background:var(--bc-color-border-subtle);
+}
+.vision-message .vision-sent-image:is(:hover,:focus-visible){background:var(--bc-color-border-default)}
+.vision-message .vision-sent-image svg{flex:none;width:14px;height:14px;color:var(--bc-color-icon-accent)}
+.vision-message .vision-sent-image span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vision-popover{position:fixed;z-index:1060;padding:10px;box-sizing:border-box;border:1px solid var(--bc-color-border-subtle);
+  border-radius:6px;background:var(--bc-color-bg-surface-raised);box-shadow:0 3px 12px #1825460d}
+.vision-popover img{display:block;width:auto;height:auto;max-width:min(298px,100vw - 46px);object-fit:contain}
+.vision-popover button{position:absolute;top:8px;right:8px;border-radius:6px;border:1px solid var(--bc-color-border-default);
+  padding:4px 9px;font:var(--bc-text-body-13);cursor:pointer;background:var(--bc-color-bg-surface);
+  color:var(--bc-color-text-accent);opacity:0;pointer-events:none}
+.vision-popover:is(:hover,:focus-within) button{opacity:1;pointer-events:auto}
+
+/* Show template guidance separately from the editable, copyable JSON. */
+[class*="_paramsDrawer_"] [class*="_paramModelList_"]{max-width:496px}
+[class*="_paramsDrawer_"] .intern-example{
+  position:absolute;inset:1px;margin:0;padding:10px 44px 10px 13px;
+  background:var(--bc-color-bg-surface);color:var(--bc-color-text-strong);
+  font:13px/1.7 "Roboto Mono",Consolas,monospace;border-radius:5px;
+  white-space:pre-wrap;overflow-wrap:anywhere;pointer-events:none;
+}
+[class*="_paramsDrawer_"] [class*="_jsonEditor_"]:focus-within .intern-example{display:none}
+
+/* Dataset detail tabs, shared with PRD1 v3. */
+.vd-preview { padding: 4px 0 16px; color: #293348; }
+.vd-tabs { display: flex; gap: 22px; border-bottom: 1px solid #e7eaf1; }
+.vd-tabs button { border: 0; border-bottom: 2px solid transparent; background: transparent; padding: 8px 2px; color: #576477; cursor: pointer; }
+.vd-tabs button[aria-selected="true"] { border-bottom-color: #3853cb; color: #3853cb; font-weight: 600; }
+.vd-tab-panel[hidden] { display: none; }
+.vd-preview-bar, .vd-file { display: flex; align-items: center; gap: 10px; }
+.vd-preview-bar { flex-wrap: wrap; margin: 14px 0 10px; }
+.vd-preview-bar strong, .vd-file span { margin-right: auto; }
+.vd-preview-bar strong { font-size: 13px; }
+.vd-preview-bar select { max-width: 220px; min-height: 31px; border: 1px solid #d7dce6; border-radius: 6px; background: white; color: inherit; }
+.vd-action, .vd-files button { border: 1px solid #d7dce6; background: white; border-radius: 6px; color: #3853cb; padding: 5px 10px; cursor: pointer; }
+.vd-code { margin: 0; padding: 14px 16px; max-height: 420px; overflow: auto; border: 1px solid #e1e7f0; border-radius: 6px; background: #f6f8fb; font-size: 12px; line-height: 1.9; white-space: pre; }
+.vd-code code, .vd-directory code { font-family: "Geist Mono", Consolas, monospace; }
+.vd-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.vd-directory li { min-width: 0; overflow: hidden; border: 1px solid #e1e7f0; border-radius: 6px; }
+.vd-directory code { display: block; padding: 7px 10px; border-bottom: 1px solid #edf0f5; background: #f6f8fb; font-size: 12px; overflow-wrap: anywhere; }
+.vd-image-frame { display: grid; place-items: center; min-height: 108px; padding: 6px; background: white; }
+.vd-image-frame img { display: block; width: 100%; max-height: 160px; object-fit: contain; }
+.vd-image-frame span, .vd-file small { color: #767e90; font-size: 12px; }
+.vd-preview-hint{font:var(--bc-text-body-13);color:var(--bc-color-text-secondary);margin:0 0 10px}
+.vd-image-status{display:inline-flex;align-items:center;gap:8px}
+.vd-image-status.is-loading::before{content:'';width:14px;height:14px;border:2px solid var(--bc-color-border-subtle);border-top-color:var(--bc-color-text-accent);border-radius:50%;animation:vd-spin .8s linear infinite}
+@keyframes vd-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vd-image-status.is-loading::before{animation:none}}
+.vd-preview{font:var(--bc-text-body-13)}
+.vd-tabs button,.vd-action{font:inherit}
+.vd-action:disabled{cursor:default;opacity:.5}
+.vd-code{max-width:100%;scrollbar-color:#ebecf0 transparent}
+.vd-tabs button[aria-selected="true"],.vd-action{color:var(--bc-color-text-accent)}
+.vd-tabs button[aria-selected="true"]{border-bottom-color:var(--bc-color-bg-action)}
+.vd-preview .vd-directory{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:510px){.vd-preview .vd-directory{grid-template-columns:1fr}}
+
+.inference-dataset-detail .ant-drawer-header{height:65px!important;padding-block:17px 24px!important}
+.vd-preview .vd-tabs{gap:24px}
+.vd-preview .vd-code::-webkit-scrollbar{width:12px;height:12px}
+.vd-preview .vd-code::-webkit-scrollbar-thumb{border:2px solid transparent;border-radius:8px;background:var(--bc-color-border-subtle);background-clip:content-box}
+
+/* Keep the template guide legible on narrow drawers. */
+[class*="_templateDrawer_"] [class*="_fieldTable_"] td:nth-child(2){padding:0 6px;text-align:center}
+[class*="_templateDrawer_"] [class*="_fieldTable_"] th:nth-child(2){text-align:center}
+[class*="_templateDrawer_"] [class*="_fieldTable_"] td:nth-child(3){padding:6px 10px}
+[class*="_templateDrawer_"] [class*="_fieldTable_"] th:nth-child(3){padding-left:10px}
+[class*="_templateDrawer_"] [class*="_fieldTable_"] tbody td:last-child{padding:6px 6px 6px 0}
+[class*="_templateDrawer_"] [class*="_example_"]{height:auto;min-height:0;overflow:auto;white-space:pre-wrap}
+[class*="_templateDrawer_"] pre+pre{margin:8px 0 20px}
+[class*="_templateDrawer_"] ol{list-style-position:outside!important;padding-left:1.5em}
+[class*="_templateDrawer_"] ol li+li{margin-top:3px}
+[class*="_templateDrawer_"] section:last-child{padding-bottom:18px}
+
+/* Keep dataset modality clear of the fixed action column. */
+#root #app main .ant-table:has(.task-modality) :is(th,td).ant-table-cell:not(:first-child){padding-inline:10px}
+#root #app main .ant-table:has(.task-modality) .ant-table-thead th:first-child{width:auto}
+#root #app main .ant-table:has(.task-modality) .task-modality{white-space:nowrap}
+
+#advanced-config-content textarea {min-height:180px !important;resize:vertical;}
+
+/* Batch output samples share the dataset drawer tabs. */
+[class*="_body_1krqv_"]:has(> .output-example-tabs){display:flex;flex-direction:column;padding:0 24px 20px!important;overflow:auto}
+.output-example-tabs{flex:none;gap:24px;margin-bottom:16px;font-size:14px;line-height:22px}
+.output-example-tabs button{padding:10px 0}
+.output-example-panel:not([hidden]){display:flex;flex-direction:column;flex:1;min-height:180px}
+.output-example-panel p{flex:none}
+.output-example-panel pre{height:auto;max-height:calc(100dvh - 300px);min-height:0;flex:1;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Vision result ZIP and the corresponding JSONL record. */
+#output-example-panel-1:not([hidden]){display:block;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+#output-example-panel-1 p{margin:0 0 16px;background:transparent;padding:0;color:var(--bc-color-text-secondary);font:var(--bc-text-body-13)}
+.output-example-title{margin:0 0 12px;font:var(--bc-text-title-14);color:var(--bc-color-text-primary)}
+#output-example-panel-1 pre{box-sizing:border-box;width:100%;max-height:none;padding:12px 14px;line-height:21px;color:#394553;background:#f7f8fa;border:1px solid #ebecf0;border-radius:8px}
+#output-example-panel-1 .output-example-tree{margin:0 0 16px;white-space:pre}
+
+/* Match PRD1's dataset template header. Preserve the native drawer close control. */
+[class*="_outputExampleDrawer_"] .ant-drawer-header{padding:22px 24px;min-height:72px}
+[class*="_outputExampleDrawer_"] .ant-drawer-title{
+  color:var(--bc-color-text-primary);font:700 16px/22px var(--bc-font-sans);letter-spacing:normal;
+}
+[class*="_outputExampleDrawer_"] .ant-drawer-close{
+  display:inline-flex;align-items:center;justify-content:center;flex:none;
+  width:auto;height:auto;margin:0;margin-inline-end:0!important;padding:1px 6px;border:0;border-radius:0;
+  font:400 22px/normal Arial,sans-serif;background:none;color:#000;transition:none;
+}
+[class*="_outputExampleDrawer_"] .ant-drawer-close .anticon{display:none}
+[class*="_outputExampleDrawer_"] .ant-drawer-close::after{content:"×";color:#000}
+[class*="_outputExampleDrawer_"] .ant-drawer-close:hover{background:none;color:#000}
+
+/* Keep the inline example action on the same baseline as its dataset hint. */
+#root #datasetIds_extra .ibc-btn-text-blue,
+#root #datasetIds_extra .ibc-btn-text-blue > span {
+  font:inherit !important;
+  letter-spacing:inherit;
+  vertical-align:baseline;
+}
+
+/* R6 · 批量推理任务详情沿用训练任务详情的标题、分隔线与分组间距 */
+._detailContent_yw323_115 {
+  gap: 48px;
+  padding-bottom: 60px;
+}
+._detailContent_yw323_115 > ._detailSection_yw323_120 {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+._detailContent_yw323_115 > ._detailSection_yw323_120:not(:last-child)::after {
+  content: "";
+  display: block;
+  height: 1px;
+  margin-top: 28px;
+  background: #ebecf0;
+}
+html body:has(.ant-drawer-open .ant-drawer-content :is(._detailContent_yw323_115, ._runSummarySection_yw323_137)) .vpa-floating-entries {
+  display: flex !important;
+  visibility: visible !important;
+  pointer-events: auto;
+  top: 8px !important;
+  right: 72px !important;
+  &:not(:has([aria-pressed=true])) .vpa-panel-toggle { display: none !important; }
+}
+.ant-drawer-content:has(._detailContent_yw323_115, ._runSummarySection_yw323_137) .ant-drawer-title {
+  min-width: 0;
+  padding-right: 120px;
+}
